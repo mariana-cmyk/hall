@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VITRINE G30</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            dark: '#09090b',
+                            card: '#18181b',
+                            accent: '#ff5500'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+        }
+        .glow-orange {
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.25);
+        }
+        .glow-dark {
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
+        }
+        .gradient-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(#18181b, #18181b), linear-gradient(135deg, #f97316, #ffffff);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Top Navigation Bar -->
+    <nav class="border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-md sticky top-0 z-50 px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-orange-600 to-orange-400 flex items-center justify-center font-black text-xl text-black shadow-lg shadow-orange-500/20">
+                    G30
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl font-black text-orange-500 tracking-wider">VITRINE G30</h1>
+                        <span class="px-2 py-0.5 text-xs font-semibold bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded-full">AUTO HALL MOTORS</span>
+                    </div>
+                    <p class="text-xs text-zinc-400">Cliente: <span class="text-zinc-200 font-medium">HILAYNO (Proprietário)</span> | CS Responsável: <span class="text-orange-400 font-medium">Mariana</span></p>
+                </div>
+            </div>
+
+            <!-- Header Quick Stats -->
+            <div class="flex items-center gap-4 text-xs">
+                <div class="bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg text-center">
+                    <span class="text-zinc-400 block text-[10px] uppercase font-semibold">Estoque Total</span>
+                    <span class="text-white font-bold text-sm">50 Carros</span>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg text-center">
+                    <span class="text-zinc-400 block text-[10px] uppercase font-semibold">Meta de Vendas</span>
+                    <span class="text-orange-400 font-bold text-sm">60 / mês</span>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg text-center">
+                    <span class="text-zinc-400 block text-[10px] uppercase font-semibold">Recorde Giro G30</span>
+                    <span class="text-orange-400 font-bold text-sm">5h 48min⚡</span>
+                </div>
+                <button onclick="launchFestiveConfetti()" class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-black font-extrabold px-3 py-1.5 rounded-lg text-xs transition-all shadow-md shadow-orange-500/20 flex items-center gap-1.5 active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-party-horn"></i> 🎉 Confetes
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 pt-6 space-y-8">
+
+        <!-- Hero Festive Banner -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-black via-zinc-900 to-orange-950/80 border border-orange-500/40 p-6 md:p-8 glow-orange">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-orange-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-10 -top-10 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-wider border border-orange-500/40">
+                        <i class="fa-solid fa-trophy text-orange-400 animate-bounce"></i> Marco de Sucesso Alcançado
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-black text-orange-500 tracking-tight leading-tight">
+                        VITRINE G30
+                    </h2>
+                    <p class="text-lg font-bold text-white">
+                        Parabéns AUTO HALL POR MAIS ESTA VENDA 🎉
+                    </p>
+                    <p class="text-zinc-300 text-sm leading-relaxed">
+                        Veículo postado com precificação correta gerou <strong class="text-emerald-400 font-bold">R$ 5.000,00 de Margem de Lucro</strong> e foi vendido em <strong class="text-orange-400 font-bold">menos de 6 horas</strong>! Isso prova a força do canal de liquidez rápida quando o veículo possui avaliação e margem alinhadas.
+                    </p>
+                </div>
+
+                <!-- Callout Card -->
+                <div class="w-full md:w-auto bg-black/90 border border-orange-500/50 rounded-xl p-4 flex flex-col items-center justify-center text-center shadow-xl min-w-[240px]">
+                    <span class="text-xs text-zinc-400 uppercase tracking-widest font-bold">Placa VENDIDA OMY3G48</span>
+                    <span class="text-lg font-black text-white my-1">FORD FUSION TITANIUM</span>
+                    <span class="text-2xl font-extrabold text-orange-400">R$ 56.000,00</span>
+                    <div class="mt-2 w-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs py-1.5 px-3 rounded-lg flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-sack-dollar"></i> Lucro: R$ 5.000,00
+                    </div>
+                    <div class="mt-2 text-[11px] text-zinc-300 bg-zinc-900 px-2 py-1 rounded border border-orange-500/30 w-full">
+                        <i class="fa-regular fa-clock text-orange-400 mr-1"></i> Anunciado 13:54 ➔ Vendido 19:42
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Metrics Overview Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Metric 1 -->
+            <div class="bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 transition-all rounded-xl p-5 relative overflow-hidden group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-zinc-400 tracking-wider">Tempo Médio de Venda</p>
+                        <h3 class="text-2xl font-black text-white mt-1 group-hover:text-orange-400 transition-colors">&lt; 1 Dia</h3>
+                        <p class="text-xs text-orange-400 mt-2 font-medium">
+                            <i class="fa-solid fa-bolt mr-1"></i> Na Vitrine G30 (com margem)
+                        </p>
+                    </div>
+                    <div class="p-3 bg-orange-500/10 text-orange-400 rounded-lg border border-orange-500/20">
+                        <i class="fa-solid fa-gauge-high text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="bg-zinc-900 border border-zinc-800 hover:border-zinc-600 transition-all rounded-xl p-5 relative overflow-hidden group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-zinc-400 tracking-wider">Média Portais Tradicionais</p>
+                        <h3 class="text-2xl font-black text-zinc-300 mt-1 group-hover:text-white transition-colors">45 Dias</h3>
+                        <p class="text-xs text-zinc-400 mt-2 font-medium">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Alto custo de pátio parado
+                        </p>
+                    </div>
+                    <div class="p-3 bg-zinc-800 text-zinc-400 rounded-lg border border-zinc-700">
+                        <i class="fa-solid fa-hourglass-half text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 3 -->
+            <div class="bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 transition-all rounded-xl p-5 relative overflow-hidden group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-zinc-400 tracking-wider">Economia / Giro por Carro</p>
+                        <h3 class="text-2xl font-black text-white mt-1 group-hover:text-orange-400 transition-colors">R$ 2.800+</h3>
+                        <p class="text-xs text-orange-400 mt-2 font-medium">
+                            <i class="fa-solid fa-chart-line mr-1"></i> Custo de capital evitado
+                        </p>
+                    </div>
+                    <div class="p-3 bg-orange-500/10 text-orange-400 rounded-lg border border-orange-500/20">
+                        <i class="fa-solid fa-sack-dollar text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 4 -->
+            <div class="bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 transition-all rounded-xl p-5 relative overflow-hidden group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-zinc-400 tracking-wider">Constância de Avaliação</p>
+                        <h3 class="text-2xl font-black text-orange-400 mt-1">Alta Solicitada</h3>
+                        <p class="text-xs text-zinc-400 mt-2">
+                            Aguardando +5 placas p/ anunciar
+                        </p>
+                    </div>
+                    <div class="p-3 bg-zinc-800 text-zinc-300 rounded-lg border border-zinc-700">
+                        <i class="fa-solid fa-clipboard-check text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Chart Section: Velocity & Impact -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Main Chart Column -->
+            <div class="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-simple text-orange-500"></i>
+                                Tempo de Permanência do Veículo: G30 vs Portais Tradicionais
+                            </h3>
+                            <p class="text-xs text-zinc-400 mt-1">Comparativo direto de tempo em dias até a efetivação da venda</p>
+                        </div>
+                        <span class="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full border border-zinc-700">
+                            Base: Dados Auto Hall
+                        </span>
+                    </div>
+
+                    <!-- Canvas Container -->
+                    <div class="relative h-72 w-full">
+                        <canvas id="velocityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-zinc-800 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-300">
+                    <div class="flex items-start gap-2 bg-black p-3 rounded-lg border border-orange-500/20">
+                        <i class="fa-solid fa-circle-check text-orange-400 mt-0.5"></i>
+                        <div>
+                            <strong class="text-orange-400 block font-semibold">Com Margem & Avaliação Auto Avaliar:</strong>
+                            Vendas rápidas em menos de 24 horas (ex: Fusion em 5h48min).
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2 bg-black p-3 rounded-lg border border-zinc-700">
+                        <i class="fa-solid fa-circle-exclamation text-zinc-400 mt-0.5"></i>
+                        <div>
+                            <strong class="text-zinc-300 block font-semibold">Sem Margem / Ofertas Recusadas:</strong>
+                            Estoque parado por +45 dias perdendo depreciação e custo financeiro.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator / Opportunity Cost Column -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between glow-orange">
+                <div>
+                    <div class="mb-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-orange-400"></i>
+                            Calculadora de Custo de Estoque Parado
+                        </h3>
+                        <p class="text-xs text-zinc-400">Simule o impacto financeiro de segurar um carro no showroom vs. Giro Rápido G30</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs text-zinc-300 font-medium flex justify-between">
+                                <span>Valor do Veículo (R$)</span>
+                                <span id="carValueDisplay" class="text-orange-400 font-bold">R$ 60.000</span>
+                            </label>
+                            <input type="range" id="carValueInput" min="20000" max="200000" step="5000" value="60000" 
+                                class="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-orange-500 mt-2">
+                        </div>
+
+                        <div>
+                            <label class="text-xs text-zinc-300 font-medium flex justify-between">
+                                <span>Dias Parados no Showroom</span>
+                                <span id="daysDisplay" class="text-white font-bold">45 Dias</span>
+                            </label>
+                            <input type="range" id="daysInput" min="5" max="90" step="5" value="45" 
+                                class="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-zinc-400 mt-2">
+                        </div>
+                    </div>
+
+                    <!-- Simulator Results Box -->
+                    <div class="mt-6 bg-black border border-zinc-800 rounded-xl p-4 space-y-3">
+                        <div class="flex justify-between items-center text-xs text-zinc-400 border-b border-zinc-800 pb-2">
+                            <span>Depreciação estimada (1.5%/mês):</span>
+                            <span id="depreciationVal" class="text-zinc-200 font-bold">R$ 1.350,00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-zinc-400 border-b border-zinc-800 pb-2">
+                            <span>Custo de Capital Parado (CDI ~1%/mês):</span>
+                            <span id="capitalVal" class="text-zinc-200 font-bold">R$ 900,00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-zinc-400 pb-1">
+                            <span>Custo Operacional de Pátio:</span>
+                            <span id="patioVal" class="text-zinc-200 font-bold">R$ 450,00</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-zinc-800 bg-zinc-900/60 p-3 rounded-lg text-center">
+                            <span class="text-[11px] text-orange-400 uppercase font-bold tracking-wider block">Prejuízo Total Estimado Parado:</span>
+                            <span id="totalLoss" class="text-2xl font-black text-orange-400">R$ 2.700,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p class="text-[11px] text-orange-400 font-medium">
+                        <i class="fa-solid fa-arrow-trend-up mr-1"></i> Vendendo em &lt; 24h na Vitrine G30, você economiza este valor e reinveste no estoque!
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Importance of Constancy & Active Inventory Status -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Pillar Column: Why Appraisal Constancy Matters -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-list-check text-orange-500"></i>
+                    O Motor do Sucesso: Avaliações com Constância
+                </h3>
+                <p class="text-xs text-zinc-400 mb-6">Como a metodologia da Vitrine G30 garante vendas rápidas e recorrentes para o Hilayno</p>
+
+                <div class="space-y-4">
+                    
+                    <!-- Step 1 -->
+                    <div class="flex items-start gap-4 p-3 bg-black border border-zinc-800 rounded-xl">
+                        <div class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold text-sm shrink-0 border border-orange-500/30">
+                            1
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Precificação Estratégica com Margem</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Carros com margem atrativa para revenda/comprador dentro da Vitrine ativam o interesse imediato dos compradores da rede G30.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex items-start gap-4 p-3 bg-black border border-zinc-800 rounded-xl">
+                        <div class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold text-sm shrink-0 border border-orange-500/30">
+                            2
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Inspeção Auto Avaliar em Dia (USB & Fotos)</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Carros com laudo, fotos de porta-malas, painel e histórico verificado transmitem 100% de confiança e fecham vendas na hora.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex items-start gap-4 p-3 bg-black border border-zinc-800 rounded-xl">
+                        <div class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold text-sm shrink-0 border border-orange-500/30">
+                            3
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Alimentação Constante do Pipeline (+5 Placas)</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Assim que um veículo é vendido (ex: Fusion OMY3G48), repor imediatamente novas 5 placas garante volume constante de negócios.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Inventory Real-Time Status Monitor -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-car text-orange-400"></i>
+                            Status dos Veículos no Pipeline
+                        </h3>
+                        <span class="text-xs text-orange-400 font-semibold bg-orange-500/10 px-2 py-1 rounded border border-orange-500/30">
+                            Atualizado Hoje
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        
+                        <!-- Item 1: Vendida -->
+                        <div class="p-3 bg-black border border-orange-500/40 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-orange-500/20 text-orange-400 rounded-lg">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">Placa: OMY3G48 - FORD FUSION TITANIUM</h4>
+                                    <p class="text-[11px] text-zinc-400">Vendido por R$ 56.000 em 5h 48m | <span class="text-emerald-400 font-semibold">Lucro: R$ 5.000,00</span> | Boleto na plataforma</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-black bg-orange-500 px-2.5 py-0.5 rounded">VENDIDO</span>
+                        </div>
+
+                        <!-- Item 2: Vendida Anterior -->
+                        <div class="p-3 bg-black border border-orange-500/40 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-orange-500/20 text-orange-400 rounded-lg">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">Placa: SHV3B70 - VEÍCULO ANTERIOR</h4>
+                                    <p class="text-[11px] text-zinc-400">Marco de sucesso cadastrado no sistema</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-black bg-orange-500 px-2.5 py-0.5 rounded">VENDIDO</span>
+                        </div>
+
+                        <!-- Item 3: Anunciando agora -->
+                        <div class="p-3 bg-black border border-zinc-700 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-zinc-800 text-zinc-300 rounded-lg">
+                                    <i class="fa-solid fa-spinner animate-spin"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">Placa: RBV1H20 - A 200 1.3 CGI ADVANCE</h4>
+                                    <p class="text-[11px] text-zinc-400">USB OK | Aguardando liberação de anúncio ADM</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-zinc-300 bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700">EM ANÚNCIO</span>
+                        </div>
+
+                        <!-- Item 4: Próximo passo -->
+                        <div class="p-3 bg-black border border-orange-500/30 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-orange-500/20 text-orange-400 rounded-lg">
+                                    <i class="fa-solid fa-plus-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">Solicitadas +5 Novas Placas</h4>
+                                    <p class="text-[11px] text-zinc-400">Alimentação contínua solicitada ao Hilayno</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/30">AGUARDANDO</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CS Action Bar -->
+                <div class="mt-4 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                    <span class="text-xs text-zinc-400">Atendimento CS Mariana:</span>
+                    <a href="https://wa.me/5562981351702" target="_blank" 
+                       class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-black font-extrabold rounded-lg text-xs transition-all flex items-center gap-2 shadow-lg shadow-orange-500/20">
+                        <i class="fa-brands fa-whatsapp text-sm text-black"></i> Falar com CS Mariana
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function launchFestiveConfetti() {
+            if (typeof confetti !== 'function') return;
+
+            // First central big explosion
+            confetti({
+                particleCount: 120,
+                spread: 90,
+                origin: { y: 0.5 },
+                colors: ['#f97316', '#ffffff', '#ea580c', '#ff5500', '#000000', '#fdba74'],
+                zIndex: 9999
+            });
+
+            // Side cannons volley 1
+            setTimeout(() => {
+                confetti({
+                    particleCount: 70,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0, y: 0.7 },
+                    colors: ['#f97316', '#ffffff', '#ea580c', '#ff5500']
+                });
+                confetti({
+                    particleCount: 70,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1, y: 0.7 },
+                    colors: ['#f97316', '#ffffff', '#ea580c', '#ff5500']
+                });
+            }, 300);
+
+            // Finale shower volley 2
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    spread: 100,
+                    origin: { y: 0.3 },
+                    colors: ['#f97316', '#ffffff', '#ff5500', '#000000']
+                });
+            }, 750);
+        }
+
+        // Trigger immediately on load and DOM ready
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(launchFestiveConfetti, 100);
+        } else {
+            window.addEventListener('DOMContentLoaded', launchFestiveConfetti);
+            window.addEventListener('load', launchFestiveConfetti);
+        }
+
+        // Initialize Velocity Chart with G30 Palette
+        const ctx = document.getElementById('velocityChart').getContext('2d');
+        const velocityChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Fusion OMY3G48 (G30)', 'Média Vitrine G30', 'Outros Portais (Média)', 'Estoque sem Margem'],
+                datasets: [{
+                    label: 'Dias até a Venda',
+                    data: [0.25, 2, 45, 60],
+                    backgroundColor: [
+                        '#f97316', // G30 Bright Orange
+                        '#fdba74', // Light Orange
+                        '#52525b', // Zinc / Dark Gray
+                        '#27272a'  // Charcoal
+                    ],
+                    borderRadius: 8,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                if (context.raw < 1) {
+                                    return `Tempo de Venda: ~5h 48min (Recorde G30!)`;
+                                }
+                                return `Tempo de Venda: ${context.raw} Dias`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#27272a'
+                        },
+                        ticks: {
+                            color: '#a1a1aa',
+                            callback: function(value) {
+                                return value + ' dias';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#e4e4e7',
+                            font: {
+                                size: 11
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        <!-- ... existing simulator logic ... -->
+    </script>
+</body>
+</html>
